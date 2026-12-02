@@ -1,24 +1,26 @@
-Written against <release>.
+Written against v1.0.0.
+
+The package carries no patch yet; the steps below apply once the first is added (UAMS-Web/uamswp-seopress#48), with `<patch-file>` standing for each file in `patches/`.
 
 Check that every patch still applies to the upstream release it is written against, in order, and that applying it a second time fails. Run this after changing a patch, and before moving an upstream pin.
 
 1. **Clone the upstream release into an empty scratch directory.**
 
    ```bash
-   git clone --depth 1 --branch <tag> https://github.com/<vendor>/<package>.git package
+   git clone --depth 1 --branch v5.3.7 https://github.com/pestphp/pest.git package
    ```
 
 2. **Set `PATCHES` to this repository's `patches` folder.** Replace the placeholder with the path to the checkout.
 
    ```bash
-   PATCHES=/path/to/<repository>/patches
+   PATCHES=/path/to/patches-pestphp-pest/patches
    ```
 
 3. **Apply each patch in the order `composer.json` lists them.**
 
    ```bash
    cd package
-   git apply -p1 "$PATCHES/<patch-file>.patch"; echo "<patch-file>: $?"
+   git apply -p1 "$PATCHES/<patch-file>"; echo "<patch-file>: $?"
    ```
 
    Each prints `0`.
@@ -26,7 +28,7 @@ Check that every patch still applies to the upstream release it is written again
 4. **Apply each one a second time.** Each must fail, which shows the first run changed the code rather than finding it already patched.
 
    ```bash
-   git apply -p1 "$PATCHES/<patch-file>.patch"; echo "<patch-file> again: $?"
+   git apply -p1 "$PATCHES/<patch-file>"; echo "<patch-file> again: $?"
    ```
 
    Each prints `1`, after an error naming the file the patch no longer applies to.

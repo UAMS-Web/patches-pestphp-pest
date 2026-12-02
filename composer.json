@@ -1,13 +1,13 @@
 {
-  "name": "uams-web/patches-template",
-  "description": "Patches UAMS-Web repositories apply to vendor/package",
+  "name": "uams-web/patches-pestphp-pest",
+  "description": "Patches UAMS-Web repositories apply to pestphp/pest",
   "type": "library",
   "require": {
-    "vendor/package": "0.0.0"
+    "pestphp/pest": "5.3.7"
   },
   "extra": {
     "patches": {
-      "vendor/package": {}
+      "pestphp/pest": {}
     }
   },
   "keywords": [
@@ -15,8 +15,8 @@
     "patches"
   ],
   "support": {
-    "issues": "https://github.com/UAMS-Web/patches-template/issues",
-    "source": "https://github.com/UAMS-Web/patches-template"
+    "issues": "https://github.com/UAMS-Web/patches-pestphp-pest/issues",
+    "source": "https://github.com/UAMS-Web/patches-pestphp-pest"
   },
   "license": "MIT"
 }
