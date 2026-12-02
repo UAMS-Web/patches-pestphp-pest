@@ -1,0 +1,19 @@
+diff --git a/bin/pest b/bin/pest
+index a6f8749..a47ecb2 100755
+--- a/bin/pest
++++ b/bin/pest
+@@ -134,7 +134,13 @@ use Symfony\Component\Console\Output\ConsoleOutput;
+     // Used when Pest maintainers are running Pest tests.
+     $localPath = dirname(__DIR__).'/vendor/autoload.php';
+ 
+-    if (file_exists($vendorPath)) {
++    // Set by Composer's bin proxy: the autoloader of the project that ran it, wherever its `vendor-dir` is.
++    $composerPath = isset($GLOBALS['_composer_autoload_path']) ? realpath($GLOBALS['_composer_autoload_path']) : false;
++
++    if ($composerPath !== false) {
++        include_once $composerPath;
++        $autoloadPath = $composerPath;
++    } elseif (file_exists($vendorPath)) {
+         include_once $vendorPath;
+         $autoloadPath = $vendorPath;
+     } else {
