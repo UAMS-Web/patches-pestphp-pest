@@ -1,0 +1,22 @@
+{
+  "name": "uams-web/patches-template",
+  "description": "Patches UAMS-Web repositories apply to vendor/package",
+  "type": "library",
+  "require": {
+    "vendor/package": "0.0.0"
+  },
+  "extra": {
+    "patches": {
+      "vendor/package": {}
+    }
+  },
+  "keywords": [
+    "composer",
+    "patches"
+  ],
+  "support": {
+    "issues": "https://github.com/UAMS-Web/patches-template/issues",
+    "source": "https://github.com/UAMS-Web/patches-template"
+  },
+  "license": "MIT"
+}
