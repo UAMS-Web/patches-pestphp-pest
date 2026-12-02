@@ -1,10 +1,10 @@
-`uams-web/<repository>` is a Composer package of patches that UAMS-Web repositories apply to `<vendor>/<package>` with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches) 2.x. State in one sentence what the patches fix.
+`uams-web/patches-pestphp-pest` is a Composer package of patches that UAMS-Web repositories apply to `pestphp/pest` with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches) 2.x.
 
-This wiki holds the reference for the patch set, how to check it against its upstream release, how the package is versioned, and troubleshooting. The [README](https://github.com/UAMS-Web/patches-template#readme) keeps the overview, installation, and what each patch fixes and why.
+This wiki holds the reference for the patch set, how to check it against its upstream release, how the package is versioned, and troubleshooting. The [README](https://github.com/UAMS-Web/patches-pestphp-pest#readme) keeps the overview, installation, and what each patch fixes and why.
 
 ## Getting started
 
-- [Installation (README)](https://github.com/UAMS-Web/patches-template#install): add the package to an application or an add-on.
+- [Installation (README)](https://github.com/UAMS-Web/patches-pestphp-pest#install): add the package to an application or an add-on.
 
 ## Guides
 

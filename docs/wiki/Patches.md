@@ -1,12 +1,12 @@
-Written against <release>.
+Written against v1.0.0.
 
-The patch set at a glance: the upstream release each patch is written against, the order they apply in, the file each one changes, and the changes and tickets behind them. What each patch fixes and how is in the [README's Patches section](https://github.com/UAMS-Web/patches-template#patches), which is kept beside the patch files so the two change together.
+The patch set at a glance: the upstream release each patch is written against, the order they apply in, the file each one changes, and the changes and tickets behind them. What each patch fixes and how is in the [README's Patches section](https://github.com/UAMS-Web/patches-pestphp-pest#patches), which is kept beside the patch files so the two change together.
 
 ## Upstream pins
 
 | Upstream package | Constraint in `composer.json` | Patches written against |
 | --- | --- | --- |
-| `<vendor>/<package>` | exactly `<version>` | `<tag>` |
+| `pestphp/pest` | exactly `5.3.7` | `v5.3.7` |
 
 ## The patches, in order
 
@@ -14,7 +14,7 @@ The patches apply in the order `composer.json` lists them. A later patch is cut 
 
 | Order | File | Upstream package | File it changes | Added by | Retirement ticket |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `<patch-file>.patch` | `<vendor>/<package>` | `<path in the upstream package>` | pull request and ticket | retirement ticket, or none open |
+| none yet | | | | | |
 
 ## Reference
 

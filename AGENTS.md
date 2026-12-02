@@ -1,4 +1,4 @@
-# Agent instructions for patches-template
+# Agent instructions for patches-pestphp-pest
 
 This file is the single source of agent instructions for this repository. Claude Code, Cursor and Codex all read it directly; there is no `CLAUDE.md`, because Claude Code reads `AGENTS.md` only when `CLAUDE.md` is absent. Put instructions here, never in a `CLAUDE.md`.
 
@@ -6,9 +6,11 @@ Everything above the generated section below belongs to this repository and is e
 
 ## About this repository
 
-This is the template for a `uams-web/patches-*` repository: a Composer package of patches that UAMS-Web repositories apply to one upstream package with `cweagans/composer-patches` 2.x. The `README.md` explains how to set up a new repository from it. In a repository made from it, replace this section with what is true of that repository: the upstream package and its exact pin, how each patch is checked (`docs/wiki/Verifying-the-patch-set.md`), and how a release is cut.
+A Composer package of patches that UAMS-Web repositories apply to `pestphp/pest` with `cweagans/composer-patches` 2.x. `composer.json` pins `pestphp/pest` to exactly `5.3.7`, and every patch is written against that release. The repository was created from `UAMS-Web/patches-template` at `v1.0.0`; `README.md` is the overview and `docs/wiki/` is the reference, published when a release is published.
 
-The patch lifecycle (the four-ticket chain, the package layout, retirement and the upstream watcher) is the `patch-package` skill's. The consumer side is the `upstream-patch-lifecycle` skill in each consumer.
+It carries no patch yet. The first is added for UAMS-Web/uamswp-seopress#48. Check a patch set by applying it to the pinned tag in order (`docs/wiki/Verifying-the-patch-set.md`).
+
+The patch lifecycle (the four-ticket chain, layout, retirement and the upstream watcher) is the `patch-package` skill's.
 
 <!-- uams-claude-skills:begin -->
 ## Shared skills and rules

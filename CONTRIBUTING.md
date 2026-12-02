@@ -1,4 +1,4 @@
-# Contributing to patches-template
+# Contributing to patches-pestphp-pest
 
 <!-- uams-claude-skills:begin -->
 ## Branches and environments
