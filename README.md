@@ -30,7 +30,9 @@ Patch paths are relative to the consumer's root and start `vendor/uams-web/patch
 
 Applied in the order of `composer.json`. A later patch is cut against the output of the earlier ones, so none is reordered without re-cutting those after it.
 
-No patch is carried yet. The first is added for UAMS-Web/uamswp-seopress#48, and each entry will say what the patch changes, the failure it removes, and when it retires.
+- **`pestphp-pest-composer-autoload-path.patch`**: Make `bin/pest` load the autoloader Composer names. Pest's `bin/pest` includes `<project>/vendor/autoload.php` whenever that file exists and never reads `$GLOBALS['_composer_autoload_path']`, the path Composer's bin proxy sets to the autoloader of the project that ran it. A project whose `vendor-dir` is not `vendor` (UAMS-Web/uamswp-seopress keeps a committed runtime autoloader in `vendor/` and installs its toolchain into `vendor-dev/`) therefore loads the wrong autoloader and stops with `Class "Symfony\Component\Console\Input\ArgvInput" not found` before any test runs. The patch prefers `realpath($GLOBALS['_composer_autoload_path'])` when it is set and keeps the original lookup otherwise. Tracked by UAMS-Web/patches-pestphp-pest#2; the first consumer is UAMS-Web/uamswp-seopress#48.
+
+  When this patch retires: when a `pestphp/pest` release makes `bin/pest` honor the path Composer's bin proxy sets, or a project stops using a separate `vendor-dir`. As of `v5.3.7` the variable is not read anywhere in `bin/`; the related upstream reports `pestphp/pest#1130` and `pestphp/pest#920` are closed, and the earlier fix `pestphp/pest#1834` was closed unmerged. Measured on Windows 11 (PHP 8.4, Composer 2.11): `composer install` of `pestphp/pest` `5.3.7` into a project with `vendor-dir` set to `vendor-dev` and a stand-in `vendor/autoload.php` applies the patch, `vendor-dev/bin/pest` then runs two tests and passes, and without the patch the same command fails on the missing Symfony class. Not measured: a project with the default `vendor-dir`, other platforms, and Composer's bin proxy on versions other than 2.11.
 
 ## Versioning and verifying
 

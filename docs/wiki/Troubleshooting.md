@@ -1,8 +1,17 @@
 Written against v1.0.0.
 
+- [Pest stops with a missing Symfony class in a project with its own vendor directory](#pest-stops-with-a-missing-symfony-class-in-a-project-with-its-own-vendor-directory)
 - [A patch fails to apply](#a-patch-fails-to-apply)
 - [The patches are not applied in an application](#the-patches-are-not-applied-in-an-application)
 - [The patches are not found in a consumer with its own vendor directory](#the-patches-are-not-found-in-a-consumer-with-its-own-vendor-directory)
+
+## Pest stops with a missing Symfony class in a project with its own vendor directory
+
+`vendor-dev/bin/pest` (or the project's own `vendor-dir`) stops with `Class "Symfony\Component\Console\Input\ArgvInput" not found` before any test runs.
+
+**Cause:** `bin/pest` includes `<project>/vendor/autoload.php` whenever that file exists and ignores the autoloader Composer's bin proxy names, so a project that keeps a different autoloader in `vendor/` loads the wrong one. The package's `pestphp-pest-composer-autoload-path.patch` removes this; see [Patches](Patches.md).
+
+**Fix:** confirm the patch is applied in the consumer: `grep -c _composer_autoload_path <vendor-dir>/pestphp/pest/bin/pest` prints `1` when it is. If it prints `0`, see [The patches are not applied in an application](#the-patches-are-not-applied-in-an-application).
 
 ## A patch fails to apply
 

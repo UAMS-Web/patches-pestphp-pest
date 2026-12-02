@@ -7,7 +7,9 @@
   },
   "extra": {
     "patches": {
-      "pestphp/pest": {}
+      "pestphp/pest": {
+        "Load the autoloader Composer names in the bin proxy (temporary; see UAMS-Web/patches-pestphp-pest#2)": "vendor/uams-web/patches-pestphp-pest/patches/pestphp-pest-composer-autoload-path.patch"
+      }
     }
   },
   "keywords": [

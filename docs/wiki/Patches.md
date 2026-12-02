@@ -14,7 +14,7 @@ The patches apply in the order `composer.json` lists them. A later patch is cut 
 
 | Order | File | Upstream package | File it changes | Added by | Retirement ticket |
 | --- | --- | --- | --- | --- | --- |
-| none yet | | | | | |
+| 1 | `pestphp-pest-composer-autoload-path.patch` | `pestphp/pest` | `bin/pest` | UAMS-Web/patches-pestphp-pest#2, for UAMS-Web/uamswp-seopress#48 | UAMS-Web/patches-pestphp-pest#2 |
 
 ## Reference
 

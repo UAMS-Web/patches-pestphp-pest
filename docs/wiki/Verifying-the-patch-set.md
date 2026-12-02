@@ -1,7 +1,5 @@
 Written against v1.0.0.
 
-The package carries no patch yet; the steps below apply once the first is added (UAMS-Web/uamswp-seopress#48), with `<patch-file>` standing for each file in `patches/`.
-
 Check that every patch still applies to the upstream release it is written against, in order, and that applying it a second time fails. Run this after changing a patch, and before moving an upstream pin.
 
 1. **Clone the upstream release into an empty scratch directory.**
@@ -20,7 +18,7 @@ Check that every patch still applies to the upstream release it is written again
 
    ```bash
    cd package
-   git apply -p1 "$PATCHES/<patch-file>"; echo "<patch-file>: $?"
+   git apply -p1 "$PATCHES/pestphp-pest-composer-autoload-path.patch"; echo "pestphp-pest-composer-autoload-path.patch: $?"
    ```
 
    Each prints `0`.
@@ -28,7 +26,7 @@ Check that every patch still applies to the upstream release it is written again
 4. **Apply each one a second time.** Each must fail, which shows the first run changed the code rather than finding it already patched.
 
    ```bash
-   git apply -p1 "$PATCHES/<patch-file>"; echo "<patch-file> again: $?"
+   git apply -p1 "$PATCHES/pestphp-pest-composer-autoload-path.patch"; echo "pestphp-pest-composer-autoload-path.patch again: $?"
    ```
 
    Each prints `1`, after an error naming the file the patch no longer applies to.
