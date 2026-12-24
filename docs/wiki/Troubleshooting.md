@@ -1,5 +1,3 @@
-Written against v1.0.0.
-
 - [Pest stops with a missing Symfony class in a project with its own vendor directory](#pest-stops-with-a-missing-symfony-class-in-a-project-with-its-own-vendor-directory)
 - [A patch fails to apply](#a-patch-fails-to-apply)
 - [The patches are not applied in an application](#the-patches-are-not-applied-in-an-application)
