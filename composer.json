@@ -3,14 +3,7 @@
   "description": "Patches UAMS-Web repositories apply to pestphp/pest",
   "type": "library",
   "require": {
-    "pestphp/pest": "5.3.7"
-  },
-  "extra": {
-    "patches": {
-      "pestphp/pest": {
-        "Load the autoloader Composer names in the bin proxy (temporary; see UAMS-Web/patches-pestphp-pest#2)": "vendor/uams-web/patches-pestphp-pest/patches/pestphp-pest-composer-autoload-path.patch"
-      }
-    }
+    "pestphp/pest": "5.4.0"
   },
   "keywords": [
     "composer",

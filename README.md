@@ -1,38 +1,22 @@
 # uams-web/patches-pestphp-pest
 
-Patches that UAMS-Web repositories apply to [`pestphp/pest`](https://github.com/pestphp/pest) with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches) 2.x. One package replaces the copies each repository carried, so a patch is changed once and retires everywhere in one release.
+Patches that UAMS-Web repositories applied to [`pestphp/pest`](https://github.com/pestphp/pest) with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches) 2.x.
 
-This package pins `pestphp/pest` to exactly `5.3.7`. Every patch is written against that release.
+**This package carries no patch.** Its one patch is retired: `pestphp/pest` `v5.4.0` carries the fix. The package pins `pestphp/pest` to exactly `5.4.0` in its last release line, and nothing new should require it.
 
-The [wiki](https://github.com/UAMS-Web/patches-pestphp-pest/wiki) holds the reference for the patch set, versioning, verification and troubleshooting.
+The [wiki](https://github.com/UAMS-Web/patches-pestphp-pest/wiki) holds the reference for versioning, verification and troubleshooting.
 
-## Install
+## Stop using this package
 
-This package is read from GitHub with a `vcs` repository, not from Packagist. The consumer's root `composer.json` lists it (Composer reads `repositories` only from the root project):
+In the consumer's root `composer.json`, remove `uams-web/patches-pestphp-pest` and its `vcs` entry under `repositories`, require `pestphp/pest` `^5.4`, and remove any `patches.json` entry that names a file of this package. Then update the lock and check that `patches.lock.json` no longer names the package.
 
-```json
-"repositories": [
-  { "type": "vcs", "url": "https://github.com/UAMS-Web/patches-pestphp-pest.git" }
-]
-```
-
-An application requires it in `require` (the plugin applies a dependency's patches only from `packages` in `composer.lock`):
-
-```bash
-composer require --no-plugins uams-web/patches-pestphp-pest:^1.0
-```
-
-A package that another repository installs (an add-on) requires it with `--dev` and lists the patch files in its own root `patches.json`. The full procedure is the `upstream-patch-lifecycle` skill's *Moving a consumer to the package*.
-
-Patch paths are relative to the consumer's root and start `vendor/uams-web/patches-pestphp-pest/patches/`, so a consumer with a non-default `vendor-dir` is not covered.
+A project whose `vendor-dir` is not `vendor` also needs the PHPUnit `bootstrap` entry to point at its own Composer autoloader ([`pestphp/pest#2053`](https://github.com/pestphp/pest/pull/2053)).
 
 ## Patches
 
-Applied in the order of `composer.json`. A later patch is cut against the output of the earlier ones, so none is reordered without re-cutting those after it.
+None.
 
-- **`pestphp-pest-composer-autoload-path.patch`**: Make `bin/pest` load the autoloader Composer names. Pest's `bin/pest` includes `<project>/vendor/autoload.php` whenever that file exists and never reads `$GLOBALS['_composer_autoload_path']`, the path Composer's bin proxy sets to the autoloader of the project that ran it. A project whose `vendor-dir` is not `vendor` (UAMS-Web/uamswp-seopress keeps a committed runtime autoloader in `vendor/` and installs its toolchain into `vendor-dev/`) therefore loads the wrong autoloader and stops with `Class "Symfony\Component\Console\Input\ArgvInput" not found` before any test runs. The patch prefers `realpath($GLOBALS['_composer_autoload_path'])` when it is set and keeps the original lookup otherwise. Tracked by UAMS-Web/patches-pestphp-pest#2; the first consumer is UAMS-Web/uamswp-seopress#48.
-
-  When this patch retires: when a `pestphp/pest` release makes `bin/pest` honor the path Composer's bin proxy sets, or a project stops using a separate `vendor-dir`. As of `v5.3.7` the variable is not read anywhere in `bin/`; the related upstream reports `pestphp/pest#1130` and `pestphp/pest#920` are closed, and the earlier fix `pestphp/pest#1834` was closed unmerged. Measured on Windows 11 (PHP 8.4, Composer 2.11): `composer install` of `pestphp/pest` `5.3.7` into a project with `vendor-dir` set to `vendor-dev` and a stand-in `vendor/autoload.php` applies the patch, `vendor-dev/bin/pest` then runs two tests and passes, and without the patch the same command fails on the missing Symfony class. Not measured: a project with the default `vendor-dir`, other platforms, and Composer's bin proxy on versions other than 2.11.
+- **Retired: `pestphp-pest-composer-autoload-path.patch`**, which made `bin/pest` load the autoloader Composer's bin proxy names instead of `<project>/vendor/autoload.php`. `pestphp/pest#2053` does this upstream from `v5.4.0`, so nothing was filed there. Added for UAMS-Web/patches-pestphp-pest#2; retired by UAMS-Web/patches-pestphp-pest#7.
 
 ## Versioning and verifying
 

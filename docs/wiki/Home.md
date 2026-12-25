@@ -1,14 +1,14 @@
-`uams-web/patches-pestphp-pest` is a Composer package of patches that UAMS-Web repositories apply to `pestphp/pest` with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches) 2.x.
+`uams-web/patches-pestphp-pest` is a Composer package that carried patches UAMS-Web repositories applied to `pestphp/pest` with [`cweagans/composer-patches`](https://github.com/cweagans/composer-patches) 2.x.
 
-This wiki holds the reference for the patch set, how to check it against its upstream release, how the package is versioned, and troubleshooting. The [README](https://github.com/UAMS-Web/patches-pestphp-pest#readme) keeps the overview, installation, and what each patch fixes and why.
+The package carries no patch: its one patch is retired in favor of `pestphp/pest` `v5.4.0`. This wiki holds the record of the patch set, how to check a patch against its upstream release, how the package is versioned, and troubleshooting. The [README](https://github.com/UAMS-Web/patches-pestphp-pest#readme) keeps the overview, how to stop using the package, and what the retired patch did.
 
 ## Getting started
 
-- [Installation (README)](https://github.com/UAMS-Web/patches-pestphp-pest#install): add the package to an application or an add-on.
+- [Stop using this package (README)](https://github.com/UAMS-Web/patches-pestphp-pest#stop-using-this-package): remove it from an application or an add-on.
 
 ## Guides
 
-- [Verifying the patch set](Verifying-the-patch-set.md): apply each patch to the upstream release it is written against.
+- [Verifying the patch set](Verifying-the-patch-set.md): apply a patch to the upstream release it is written against.
 
 ## Troubleshooting
 
@@ -16,7 +16,7 @@ This wiki holds the reference for the patch set, how to check it against its ups
 
 ## Reference
 
-- [Patches](Patches.md): the release each patch targets, the order they apply in, and the changes and tickets behind them.
+- [Patches](Patches.md): the upstream pin and the retired patch.
 - [Versioning](Versioning.md): which change makes a patch, minor or major release.
 
 ## Project

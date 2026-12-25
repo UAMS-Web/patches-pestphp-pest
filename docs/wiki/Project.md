@@ -8,7 +8,7 @@ The package lives in [UAMS-Web/patches-pestphp-pest](https://github.com/UAMS-Web
 
 Each patch is temporary. It is removed in a minor release once its cause is gone, so every consumer drops it on its next update.
 
-- [Patches](Patches.md) names the change that added each patch and its retirement ticket where one is open; each patch's description in `composer.json` names a ticket too.
+- [Patches](Patches.md) names the change that added each patch and its retirement ticket where one is open; the retired patch is listed there with the change that retired it.
 - The `Watch upstream fixes` workflow checks the upstream issues and pull requests listed in [`.github/upstream-watches/`](https://github.com/UAMS-Web/patches-pestphp-pest/tree/main/.github/upstream-watches) once a day, and comments on the tracking ticket when one moves.
 
 ## Reporting a problem

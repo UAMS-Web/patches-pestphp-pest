@@ -2,7 +2,7 @@
 
 **Getting started**
 
-- [Installation (README)](https://github.com/UAMS-Web/patches-pestphp-pest#install)
+- [Stop using this package (README)](https://github.com/UAMS-Web/patches-pestphp-pest#stop-using-this-package)
 
 **Guides**
 
