@@ -6,9 +6,9 @@ Everything above the generated section below belongs to this repository and is e
 
 ## About this repository
 
-A Composer package of patches that UAMS-Web repositories apply to `pestphp/pest` with `cweagans/composer-patches` 2.x. `composer.json` pins `pestphp/pest` to exactly `5.3.7`, and every patch is written against that release. The repository was created from `UAMS-Web/patches-template` at `v1.0.0`; `README.md` is the overview and `docs/wiki/` is the reference, published when a release is published.
+A Composer package that carried patches UAMS-Web repositories applied to `pestphp/pest` with `cweagans/composer-patches` 2.x. The repository was created from `UAMS-Web/patches-template` at `v1.0.0`; `README.md` is the overview and `docs/wiki/` is the reference, published when a release is published.
 
-It carries no patch yet. The first is added for UAMS-Web/uamswp-seopress#48. Check a patch set by applying it to the pinned tag in order (`docs/wiki/Verifying-the-patch-set.md`).
+It carries no patch: the one it had is retired (UAMS-Web/patches-pestphp-pest#7), and `composer.json` pins `pestphp/pest` to exactly `5.4.0`. The repository is to be archived once no consumer requires it.
 
 The patch lifecycle (the four-ticket chain, layout, retirement and the upstream watcher) is the `patch-package` skill's.
 
